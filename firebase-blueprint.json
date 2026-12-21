@@ -1,0 +1,503 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Compte utilisateur WELLINK Com (PII strictement isolé au propriétaire et à l'administrateur).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["client", "prestataire", "admin"]
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["actif", "en_attente", "suspendu"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "email", "phone", "accountType", "photoUrl", "status", "createdAt", "updatedAt"]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Profil organisationnel ou personnel d'un client WELLINK Com (PII strictement isolé).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organizationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "additionalInfo": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "organizationName", "address", "city", "sector", "additionalInfo", "createdAt", "updatedAt"]
+    },
+    "ProviderProfile": {
+      "title": "ProviderProfile",
+      "description": "Profil professionnel public d'un prestataire (sans PII email/téléphone). Visible publiquement uniquement si validé.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "professionalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "specialty": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "skills": {
+          "type": "array",
+          "description": "Liste bornée à 10 compétences maximum."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "availabilities": {
+          "type": "array",
+          "description": "Liste bornée à 14 créneaux maximum."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "validationStatus": {
+          "type": "string",
+          "enum": ["en_attente", "valide", "desactive"]
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "professionalName", "specialty", "skills", "description", "availabilities", "city", "validationStatus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Service proposé au catalogue WELLINK Com.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Communication et marketing santé et bien-être",
+            "Création de sites web et solutions digitales",
+            "Coordination de prestations de bien-être",
+            "Formation professionnelle et digitale",
+            "Conseil et accompagnement des professionnels de santé"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "indicativePrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "category", "description", "imageUrl", "indicativePrice", "published", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Demande de prestation effectuée par un client et suivie par l'administrateur et le prestataire attribué.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "assignedProviderId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "assignedProviderName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Nouvelle", "En étude", "Acceptée", "En cours", "Terminée", "Annulée"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["clientId", "clientName", "serviceId", "serviceTitle", "assignedProviderId", "assignedProviderName", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Rendez-vous demandé par un client avec un prestataire ou l'équipe WELLINK Com.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "providerId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "providerName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["Présentiel", "En ligne"]
+        },
+        "locationOrLink": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["En attente", "Confirmé", "Terminé", "Annulé"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["clientId", "clientName", "providerId", "providerName", "subject", "date", "time", "mode", "locationOrLink", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Notification destinée à un utilisateur ou à l'administrateur.",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientId", "title", "message", "isRead", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Demande de renseignements publique soumise via la page Contact.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Nouveau", "Traité"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fullName", "email", "phone", "organization", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Registre sécurisé des administrateurs autorisés.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "SeedSentinel": {
+      "title": "SeedSentinel",
+      "description": "Marqueur unique indiquant l'initialisation des données de démonstration.",
+      "type": "object",
+      "properties": {
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "seededAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Comptes utilisateurs avec isolation PII stricte."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Registre de rôles administrateurs."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Profils clients liés aux comptes utilisateurs."
+    },
+    "/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderProfile" },
+      "description": "Profils publics des prestataires (sans PII confidentiel)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Catalogue des services WELLINK Com."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Demandes de prestations clients."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Rendez-vous clients et prestataires."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notifications par destinataire."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Demandes de renseignements publiques."
+    },
+    "/app_meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedSentinel" },
+      "description": "Métadonnées système d'initialisation."
+    }
+  }
+}

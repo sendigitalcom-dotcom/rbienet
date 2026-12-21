@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+    --font-body: "Open Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --wellink-deep-blue: #123447;
+    --wellink-turquoise: #159A91;
+    --wellink-natural-green: #80B9A0;
+    --wellink-soft-white: #F1F6F5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes wellink-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes wellink-wa-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes wellink-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.btn-dynamic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-dynamic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-dynamic:hover {
+  transform: translateY(-2px);
+}
+
+.btn-dynamic:hover::after {
+  animation: wellink-shimmer 650ms ease;
+}
+
+.btn-dynamic:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.wellink-ripple-dot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+  animation: wellink-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wellink-ripple-dot--dark {
+  background: rgba(21, 154, 145, 0.25);
+}
+
+.wa-pulse-ring {
+  animation: wellink-wa-pulse 2.4s ease-out infinite;
+}
+
+.social-btn {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.social-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+

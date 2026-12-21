@@ -1,0 +1,6 @@
+{
+  "name": "WELLINK Com — Communication Santé, Solutions Digitales & Bien-être",
+  "description": "Plateforme professionnelle de WELLINK Com à Dakar (Sénégal) : communication santé et bien-être, solutions digitales, coordination de prestations, formation et accompagnement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
